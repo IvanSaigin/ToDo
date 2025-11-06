@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "skipLibCheck": true,
+    "outDir": "dist-electron",
+    "strict": true
+  },
+  "include": ["src/electron"],
+  "exclude": ["src/ui", "dist", "node_modules"]
+}

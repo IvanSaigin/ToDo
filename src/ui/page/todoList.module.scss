@@ -1,0 +1,278 @@
+.wrapper_todolist {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  width: 100vw; // чтобы занимать всю ширину окна
+  box-sizing: border-box;
+
+  .wrapper_list {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; // если список длинный
+  }
+
+  .title_section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 1vw, 16px);
+      font-size: clamp(22px, 2vw, 36px);
+      font-weight: 600;
+      color: hsl(307, 100%, 87%);
+      line-height: 1.2;
+
+      .icon {
+        font-size: clamp(28px, 3vw, 48px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(40px, 4vw, 60px);
+        height: clamp(40px, 4vw, 60px);
+      }
+
+      .text {
+        font-size: inherit;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+    }
+    .plus_wrapper {
+      position: relative;
+
+      .plus {
+        background-color: #f4b1c3;
+        width: clamp(40px, 4vw, 60px);
+        height: clamp(40px, 4vw, 60px);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: clamp(28px, 3vw, 48px);
+        color: #ffffff;
+        cursor: pointer;
+        transition: transform 0.5s ease-in-out, background-color 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+        &:hover {
+          background-color: #f185b1;
+          transform: rotate(90deg) scale(1.1);
+        }
+      }
+    }
+  }
+
+  .section_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .folder {
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background-color 0.2s ease;
+
+      .folder_hover {
+        background-color: #f4b1c3;
+      }
+    }
+
+    .folder_data {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .title_block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .icon_clouse {
+        height: clamp(30px, 3vw, 40px);
+        width: clamp(40px, 3vw, 50px);
+        user-select: none;
+      }
+      .icon_open {
+        height: clamp(30px, 3vw, 40px);
+        width: clamp(40px, 3vw, 50px);
+        user-select: none;
+        transform: rotate(90deg);
+      }
+
+      .title {
+        font-weight: 500;
+        font-size: clamp(18px, 1.8vw, 22px);
+        color: #000000;
+      }
+    }
+
+    .count_doings {
+      color: rgb(0, 0, 0);
+      font-weight: 600;
+      font-size: clamp(18px, 2vw, 14px);
+      padding: 4px 10px;
+      border-radius: 20px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .doings_list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 10px;
+
+      .doing {
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: clamp(14px, 1.5vw, 16px);
+        color: rgb(0, 0, 0);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: row;
+        &:hover {
+          background-color: #fff1f4;
+          box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .check_title {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+
+          .checkboxBase {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            background: #ffffff;
+            border-radius: 5px;
+
+            &:checked {
+              &::after {
+                content: '';
+                position: absolute;
+                left: 4px;
+                top: 0px;
+                width: 6px;
+                height: 12px;
+                border: solid #fff;
+                border-width: 0 2px 2px 0;
+                transform: rotate(45deg);
+              }
+            }
+          }
+          /* Красный чекбокс */
+          .red {
+            border: 2px solid #e74c3c;
+            &:hover {
+              background-color: #e74c3c33; /* прозрачный оттенок для hover */
+            }
+          }
+
+          /* Синий чекбокс */
+          .blue {
+            border: 2px solid #3498db;
+            &:hover {
+              background-color: #3498db33;
+            }
+          }
+
+          /* Желтый чекбокс */
+          .yellow {
+            border: 2px solid #f8d616;
+            &:hover {
+              background-color: #eeff3833;
+            }
+          }
+          .simple {
+            border: 2px solid #474747;
+
+            &:hover {
+              background-color: #d9d9d9;
+            }
+
+            &:checked {
+              background-color: currentColor;
+            }
+
+            &:checked::after {
+              content: '';
+              position: absolute;
+              left: 4px;
+              top: 0px;
+              width: 6px;
+              height: 12px;
+              border: solid #fff;
+              border-width: 0 2px 2px 0;
+              transform: rotate(45deg);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .wrapper_details {
+    width: clamp(300px, 30vw, 600px); // фиксировано-адаптивная панель справа
+    background-color: #f4b1c3;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; // чтобы панель не сжималась
+  }
+}
+
+.menufolder_popup {
+  position: absolute; /* абсолютное позиционирование */
+  top: -25%; /* сразу под элементом */
+  right: 130%;
+  background-color: #f4b1c3;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  width: clamp(150px, 8vw, 250px);
+  font-size: clamp(14px, 1.2vw, 18px);
+  overflow: hidden;
+
+  div {
+    padding: clamp(8px, 1vw, 14px) clamp(10px, 1.5vw, 20px);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #f185b1;
+    }
+  }
+}
+
+.menu_popup {
+  position: absolute; /* абсолютное позиционирование */
+  top: -25%; /* сразу под элементом */
+  right: 130%;
+  background-color: #f4b1c3;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  width: clamp(150px, 8vw, 250px);
+  font-size: clamp(14px, 1.2vw, 18px);
+  overflow: hidden;
+}

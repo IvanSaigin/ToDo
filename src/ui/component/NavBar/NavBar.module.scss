@@ -1,0 +1,55 @@
+.wrapper {
+  box-sizing: border-box;
+  background-color: #f4b1c3;
+  width: clamp(80px, 4vw, 200px);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(10px, 1vh, 20px);
+  padding: clamp(10px, 1.5vh, 20px) 0;
+}
+
+.link {
+  position: relative; // Для псевдоэлементов
+  width: 120%;
+  height: clamp(80px, 10vh, 100px);
+  border-radius: 0 25px 25px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #f185b1;
+
+  img {
+    pointer-events: none;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background-color: #f06ba0; // Подсветка при наведении
+  }
+}
+
+.moved {
+  background: linear-gradient(90deg, #ff8bbd, #f185b1);
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+  transform: scaleX(1.05);
+  width: 140%;
+
+  img {
+    transform: scale(1.2); // Иконка «выделяется» при активности
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px; // Акцентная полоска слева
+    height: 100%;
+    background-color: #ff2e7d;
+    border-radius: 3px 0 0 3px;
+  }
+}
